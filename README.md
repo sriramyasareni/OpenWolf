@@ -1,25 +1,36 @@
-# OpenWolf 0.2 (Phases 1 and 2, not yet compiled)
+cd ~/Downloads/"OpenWolf 2"
+cat > README.md <<'EOF'
+# OpenWolf
 
-## Build, test, install (Xcode 16 or later)
+**Your Mac. Your Workspace. Your Freedom.**
+
+Free, native macOS utilities written in Swift. No subscriptions, ads or accounts.
+
+**Status:** early preview (0.5). Each app covers basic features only.
+
+## Apps
+- **Control Center:** open and manage the apps
+- **Clipboard:** text history with search and pins
+- **Tiles:** window snapping
+- **Widgets:** desktop clock and system figures
+- **MenuBar:** CPU, memory, disk and battery
+- **Wallpaper:** wallpaper rotation
+- **Dock:** a second Dock for favorite and running apps
+- **Island:** music controls and timer
+- **Trackpad:** swipe shortcuts
+- **Files:** two-panel file manager
+- **Unlock:** private note behind Touch ID or password
+
+## Build
+Needs macOS 14 or later and Xcode 16 or later.
+
     swift test
     ./Scripts/make-app.sh
-Drag the apps from build/ to Applications. To try one without installing: swift run Clipboard
 
-## Files
-- Shared/Core: Catalog (app list), Logic (clip history, tile frames), SystemStats (CPU, memory, disk, battery)
-- Shared/DesignSystem: themes and card style
-- Applications/OpenWolf*: one app per folder, entry point in App.swift
-- Tests/CoreTests: catalog, history and tiling tests
+The apps appear in `build/`. They are not notarized.
 
-## Demonstration
-- Clipboard: copy two things, open its menu bar icon, search, pin.
-- Tiles: allow Accessibility, focus a window, press Control+Option+Left.
-- Widgets: drag the panel on the desktop.
-- MenuBar: switch Compact on.
+## Privacy
+No data collection. Clipboard history is stored unencrypted on your Mac.
 
-## Known limitations
-- Clipboard: text only (no images or files), no categories, expiry or shortcut. History is stored unencrypted.
-- Tiles: no drag-to-snap, custom zones or saved workspaces. Shortcuts also reach the front app.
-- Widgets: clock, date and system figures only; no weather, calendar, music or resizing.
-- MenuBar: no network speed, Git status or dev servers.
-- No UI or permission tests. Ad-hoc signed rebuilds may need Accessibility granted again.
+OpenWolf is not affiliated with ZincWolf or Apple.
+EOF
